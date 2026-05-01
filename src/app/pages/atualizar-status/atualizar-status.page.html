@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button [defaultHref]="chamado ? '/detalhes-chamado/' + chamado.id : '/lista-chamados'" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Atualizar Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Se o chamado não for encontrado -->
+  <div *ngIf="!chamado" class="empty-state animate-fade-in">
+    <ion-icon name="alert-circle-outline"></ion-icon>
+    <h3>Chamado não encontrado</h3>
+    <ion-button routerLink="/lista-chamados" fill="outline">Voltar à Lista</ion-button>
+  </div>
+
+  <!-- Formulário de atualização -->
+  <div *ngIf="chamado" class="update-container animate-fade-in">
+    <!-- Cabeçalho com info do chamado -->
+    <div class="update-header">
+      <span class="chamado-id">#{{ chamado.id }}</span>
+      <h2>{{ chamado.titulo }}</h2>
+      <p>{{ chamado.solicitante }} • {{ chamado.setor }}</p>
+    </div>
+
+    <!-- Formulário -->
+    <div class="form-body">
+      <!-- Status atual -->
+      <div class="status-atual">
+        <span class="label">Status Atual:</span>
+        <span class="valor">{{ chamado.status }}</span>
+      </div>
+
+      <!-- Novo Status -->
+      <div class="form-group">
+        <ion-label class="form-label">Novo Status *</ion-label>
+        <ion-item lines="none" class="form-input">
+          <ion-icon name="swap-horizontal-outline" slot="start" color="medium"></ion-icon>
+          <ion-select [(ngModel)]="novoStatus" placeholder="Selecione o novo status" interface="action-sheet">
+            <ion-select-option *ngFor="let s of statusOptions" [value]="s">{{ s }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <!-- Observação -->
+      <div class="form-group">
+        <ion-label class="form-label">Observação do Atendimento</ion-label>
+        <ion-item lines="none" class="form-input textarea-input">
+          <ion-textarea [(ngModel)]="observacao" placeholder="Registre observações sobre o atendimento..." rows="5" autoGrow="true"></ion-textarea>
+        </ion-item>
+      </div>
+
+      <!-- Botão Salvar -->
+      <ion-button expand="block" (click)="salvar()" class="btn-salvar">
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Salvar Alterações
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Técnicos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/cadastro-tecnico">
+        <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="lista-container animate-fade-in">
+    <!-- Mensagem quando não há técnicos -->
+    <div *ngIf="tecnicos.length === 0" class="empty-state">
+      <ion-icon name="people-outline"></ion-icon>
+      <h3>Nenhum técnico cadastrado</h3>
+      <p>Cadastre um técnico para começar</p>
+      <ion-button routerLink="/cadastro-tecnico" fill="outline" color="tertiary">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Novo Técnico
+      </ion-button>
+    </div>
+
+    <!-- Cards de técnicos -->
+    <div class="tecnico-card" *ngFor="let tecnico of tecnicos; let i = index"
+         [style.animation-delay]="(i * 0.06) + 's'">
+      <div class="tecnico-card-content">
+        <div class="tecnico-avatar">
+          <ion-icon [name]="getEspecialidadeIcone(tecnico.especialidade)"></ion-icon>
+        </div>
+        <div class="tecnico-info">
+          <h3>{{ tecnico.nome }}</h3>
+          <div class="tecnico-detalhes">
+            <span class="detalhe">
+              <ion-icon name="build-outline"></ion-icon>
+              {{ tecnico.especialidade }}
+            </span>
+            <span class="detalhe">
+              <ion-icon name="call-outline"></ion-icon>
+              {{ tecnico.contato }}
+            </span>
+          </div>
+          <ion-badge [color]="getSituacaoCor(tecnico.situacao)">{{ tecnico.situacao }}</ion-badge>
+        </div>
+      </div>
+      <ion-button fill="clear" color="danger" (click)="excluirTecnico(tecnico)" class="btn-excluir">
+        <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

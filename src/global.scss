@@ -1,0 +1,160 @@
+/*
+ * App Global CSS - Chamados Técnicos
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* ============================================
+   ESTILOS GLOBAIS DO APP
+   ============================================ */
+
+/* Tipografia usando fonte do sistema */
+* {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Badge de prioridade */
+.badge-prioridade {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-baixa {
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+}
+
+.badge-media {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+}
+
+.badge-alta {
+  background: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+}
+
+.badge-urgente {
+  background: rgba(239, 68, 68, 0.25);
+  color: #b91c1c;
+  animation: pulse-urgente 2s infinite;
+}
+
+@keyframes pulse-urgente {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Badge de status */
+.badge-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-aberto {
+  background: rgba(26, 86, 219, 0.15);
+  color: #1a56db;
+}
+
+.badge-em-atendimento {
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+}
+
+.badge-concluido {
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+}
+
+.badge-cancelado {
+  background: rgba(100, 116, 139, 0.15);
+  color: #475569;
+}
+
+/* Card padronizado */
+ion-card {
+  border-radius: 16px !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08) !important;
+  margin: 8px 16px !important;
+}
+
+/* Toolbar personalizada */
+ion-toolbar {
+  --border-width: 0 !important;
+}
+
+/* Item de lista padronizado */
+ion-item {
+  --border-radius: 12px;
+}
+
+/* Botão arredondado */
+ion-button {
+  --border-radius: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Input padronizado */
+ion-input, ion-select, ion-textarea {
+  --border-radius: 12px;
+}
+
+/* Animação de entrada */
+.animate-fade-in {
+  animation: fadeInUp 0.4s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estilo para listas */
+ion-list {
+  background: transparent !important;
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 86, 219, 0.3);
+  border-radius: 4px;
+}

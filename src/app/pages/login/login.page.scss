@@ -1,0 +1,95 @@
+.login-content {
+  --background: linear-gradient(135deg, #1a56db 0%, #7c3aed 100%);
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding: 24px;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 40px;
+
+  .login-icon {
+    width: 90px;
+    height: 90px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+
+    ion-icon {
+      font-size: 44px;
+      color: #ffffff;
+    }
+  }
+
+  h1 {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    letter-spacing: -0.5px;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 15px;
+    margin: 0;
+    font-weight: 400;
+  }
+}
+
+.login-form {
+  width: 100%;
+  max-width: 380px;
+}
+
+.input-group {
+  margin-bottom: 16px;
+}
+
+.login-input {
+  --background: rgba(255, 255, 255, 0.95);
+  --border-radius: 14px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --min-height: 54px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+  ion-icon {
+    font-size: 22px;
+    margin-right: 12px;
+  }
+}
+
+.login-button {
+  margin-top: 24px;
+  --background: #ffffff;
+  --color: #1a56db;
+  --border-radius: 14px;
+  height: 54px;
+  font-size: 16px;
+  font-weight: 700;
+  --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  letter-spacing: 0.5px;
+}
+
+.login-footer {
+  margin-top: 48px;
+
+  p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    margin: 0;
+  }
+}

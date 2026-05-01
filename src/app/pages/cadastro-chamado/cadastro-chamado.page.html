@@ -1,0 +1,105 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Novo Chamado</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="form-container animate-fade-in">
+    <!-- Cabeçalho do formulário -->
+    <div class="form-header">
+      <ion-icon name="add-circle" color="primary"></ion-icon>
+      <h2>Registrar Chamado Técnico</h2>
+      <p>Preencha os dados abaixo para abrir um novo chamado</p>
+    </div>
+
+    <!-- Formulário -->
+    <div class="form-body">
+      <!-- Solicitante -->
+      <div class="form-group">
+        <ion-label class="form-label">Solicitante *</ion-label>
+        <ion-item lines="none" class="form-input">
+          <ion-icon name="person-outline" slot="start" color="medium"></ion-icon>
+          <ion-input [(ngModel)]="solicitante" placeholder="Nome do solicitante" type="text"></ion-input>
+        </ion-item>
+      </div>
+
+      <!-- Setor -->
+      <div class="form-group">
+        <ion-label class="form-label">Setor</ion-label>
+        <ion-item lines="none" class="form-input">
+          <ion-icon name="business-outline" slot="start" color="medium"></ion-icon>
+          <ion-select [(ngModel)]="setor" placeholder="Selecione o setor" interface="action-sheet">
+            <ion-select-option *ngFor="let s of setores" [value]="s">{{ s }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <!-- Título -->
+      <div class="form-group">
+        <ion-label class="form-label">Título do Chamado *</ion-label>
+        <ion-item lines="none" class="form-input">
+          <ion-icon name="document-text-outline" slot="start" color="medium"></ion-icon>
+          <ion-input [(ngModel)]="titulo" placeholder="Título do problema" type="text"></ion-input>
+        </ion-item>
+      </div>
+
+      <!-- Descrição -->
+      <div class="form-group">
+        <ion-label class="form-label">Descrição do Problema *</ion-label>
+        <ion-item lines="none" class="form-input textarea-input">
+          <ion-textarea [(ngModel)]="descricao" placeholder="Descreva o problema detalhadamente" rows="4" autoGrow="true"></ion-textarea>
+        </ion-item>
+      </div>
+
+      <!-- Prioridade -->
+      <div class="form-group">
+        <ion-label class="form-label">Prioridade *</ion-label>
+        <ion-item lines="none" class="form-input">
+          <ion-icon name="flag-outline" slot="start" color="medium"></ion-icon>
+          <ion-select [(ngModel)]="prioridade" placeholder="Selecione a prioridade" interface="action-sheet">
+            <ion-select-option *ngFor="let p of prioridades" [value]="p">{{ p }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <!-- Data de Abertura -->
+      <div class="form-group">
+        <ion-label class="form-label">Data de Abertura</ion-label>
+        <ion-item lines="none" class="form-input">
+          <ion-icon name="calendar-outline" slot="start" color="medium"></ion-icon>
+          <ion-input [(ngModel)]="dataAbertura" type="date"></ion-input>
+        </ion-item>
+      </div>
+
+      <!-- Técnico Responsável -->
+      <div class="form-group">
+        <ion-label class="form-label">Técnico Responsável *</ion-label>
+        <ion-item lines="none" class="form-input">
+          <ion-icon name="construct-outline" slot="start" color="medium"></ion-icon>
+          <ion-select [(ngModel)]="tecnicoSelecionado" placeholder="Selecione o técnico" interface="action-sheet">
+            <ion-select-option *ngFor="let t of tecnicosAtivos" [value]="t.nome">{{ t.nome }} - {{ t.especialidade }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <!-- Status -->
+      <div class="form-group">
+        <ion-label class="form-label">Status</ion-label>
+        <ion-item lines="none" class="form-input">
+          <ion-icon name="ellipse-outline" slot="start" color="medium"></ion-icon>
+          <ion-input [(ngModel)]="status" [readonly]="true" value="Aberto"></ion-input>
+        </ion-item>
+      </div>
+
+      <!-- Botão Cadastrar -->
+      <ion-button expand="block" (click)="cadastrar()" class="btn-cadastrar">
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+        Cadastrar Chamado
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

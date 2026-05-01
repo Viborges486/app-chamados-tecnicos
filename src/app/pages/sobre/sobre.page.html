@@ -1,0 +1,75 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Sobre</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="sobre-container animate-fade-in">
+    <!-- Header com logo -->
+    <div class="sobre-header">
+      <div class="app-logo">
+        <ion-icon name="construct"></ion-icon>
+      </div>
+      <h1>{{ appInfo.nome }}</h1>
+      <p class="versao">Versão {{ appInfo.versao }}</p>
+    </div>
+
+    <!-- Informações do projeto -->
+    <div class="sobre-section">
+      <h4 class="section-title">
+        <ion-icon name="school-outline"></ion-icon>
+        Informações do Projeto
+      </h4>
+      <div class="info-row">
+        <span class="info-label">Aluno / Grupo</span>
+        <span class="info-value">{{ appInfo.aluno }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Disciplina</span>
+        <span class="info-value">{{ appInfo.disciplina }}</span>
+      </div>
+    </div>
+
+    <!-- Objetivo -->
+    <div class="sobre-section">
+      <h4 class="section-title">
+        <ion-icon name="bulb-outline"></ion-icon>
+        Objetivo do Projeto
+      </h4>
+      <p class="objetivo-text">{{ appInfo.objetivo }}</p>
+    </div>
+
+    <!-- Tecnologias -->
+    <div class="sobre-section">
+      <h4 class="section-title">
+        <ion-icon name="code-outline"></ion-icon>
+        Tecnologias Utilizadas
+      </h4>
+      <div class="tech-grid">
+        <div class="tech-card" *ngFor="let tech of appInfo.tecnologias">
+          <div class="tech-icon">
+            <ion-icon [name]="tech.icone"></ion-icon>
+          </div>
+          <span class="tech-nome">{{ tech.nome }}</span>
+          <span class="tech-desc">{{ tech.descricao }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Observação -->
+    <div class="sobre-section observacao">
+      <ion-icon name="information-circle-outline" color="primary"></ion-icon>
+      <p>Este projeto não utiliza banco de dados. Os dados são armazenados em arrays e serão perdidos ao fechar o aplicativo.</p>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="sobre-footer">
+      <p>Desenvolvido com ❤️ usando Ionic + Angular</p>
+      <p class="ano">2026</p>
+    </div>
+  </div>
+</ion-content>

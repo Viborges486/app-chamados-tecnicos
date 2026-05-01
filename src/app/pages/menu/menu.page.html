@@ -1,0 +1,38 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Menu Principal</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="menu-container animate-fade-in">
+    <!-- Header de boas-vindas -->
+    <div class="welcome-card">
+      <div class="welcome-icon">
+        <ion-icon name="construct"></ion-icon>
+      </div>
+      <h2>Bem-vindo!</h2>
+      <p>Sistema de Controle de Chamados Técnicos</p>
+    </div>
+
+    <!-- Grid de botões do menu -->
+    <div class="menu-grid">
+      <div
+        class="menu-card"
+        *ngFor="let item of menuItems; let i = index"
+        (click)="navegar(item.rota)"
+        [style.animation-delay]="(i * 0.08) + 's'">
+        <div class="menu-card-icon" [attr.data-color]="item.cor">
+          <ion-icon [name]="item.icone"></ion-icon>
+        </div>
+        <span class="menu-card-label">{{ item.titulo }}</span>
+      </div>
+    </div>
+
+    <!-- Botão Sair -->
+    <ion-button expand="block" color="danger" fill="outline" (click)="sair()" class="btn-sair">
+      <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      Sair do Sistema
+    </ion-button>
+  </div>
+</ion-content>

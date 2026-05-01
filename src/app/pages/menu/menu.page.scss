@@ -1,0 +1,123 @@
+.menu-container {
+  padding: 16px;
+}
+
+.welcome-card {
+  background: linear-gradient(135deg, #1a56db 0%, #7c3aed 100%);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 30px rgba(26, 86, 219, 0.3);
+
+  .welcome-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+
+    ion-icon {
+      font-size: 32px;
+      color: #ffffff;
+    }
+  }
+
+  h2 {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    margin: 0;
+  }
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.menu-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 24px 16px;
+  text-align: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: fadeInUp 0.4s ease-out both;
+
+  &:active {
+    transform: scale(0.96);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.menu-card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+
+  ion-icon {
+    font-size: 28px;
+    color: #ffffff;
+  }
+
+  &[data-color="primary"] {
+    background: linear-gradient(135deg, #1a56db, #3b82f6);
+  }
+  &[data-color="secondary"] {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  }
+  &[data-color="tertiary"] {
+    background: linear-gradient(135deg, #06b6d4, #22d3ee);
+  }
+  &[data-color="success"] {
+    background: linear-gradient(135deg, #10b981, #34d399);
+  }
+  &[data-color="warning"] {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  }
+  &[data-color="medium"] {
+    background: linear-gradient(135deg, #64748b, #94a3b8);
+  }
+}
+
+.menu-card-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.3;
+}
+
+.btn-sair {
+  --border-radius: 14px;
+  height: 50px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

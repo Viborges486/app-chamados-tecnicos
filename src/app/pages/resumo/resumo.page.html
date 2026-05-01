@@ -1,0 +1,138 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="Voltar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Resumo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="resumo-container animate-fade-in">
+    <!-- Cards de totais gerais -->
+    <div class="totais-grid">
+      <div class="total-card total-chamados">
+        <div class="total-icon">
+          <ion-icon name="document-text-outline"></ion-icon>
+        </div>
+        <div class="total-info">
+          <span class="total-numero">{{ totalChamados }}</span>
+          <span class="total-label">Chamados</span>
+        </div>
+      </div>
+      <div class="total-card total-tecnicos">
+        <div class="total-icon">
+          <ion-icon name="people-outline"></ion-icon>
+        </div>
+        <div class="total-info">
+          <span class="total-numero">{{ totalTecnicos }}</span>
+          <span class="total-label">Técnicos</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumo por Status -->
+    <div class="resumo-section">
+      <h4 class="section-title">
+        <ion-icon name="ellipse-outline"></ion-icon>
+        Chamados por Status
+      </h4>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <span class="stat-dot dot-aberto"></span>
+          Aberto
+        </div>
+        <div class="stat-bar-container">
+          <div class="stat-bar bar-aberto" [style.width.%]="totalChamados > 0 ? (totalAberto / totalChamados * 100) : 0"></div>
+        </div>
+        <span class="stat-value">{{ totalAberto }}</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <span class="stat-dot dot-atendimento"></span>
+          Em atendimento
+        </div>
+        <div class="stat-bar-container">
+          <div class="stat-bar bar-atendimento" [style.width.%]="totalChamados > 0 ? (totalEmAtendimento / totalChamados * 100) : 0"></div>
+        </div>
+        <span class="stat-value">{{ totalEmAtendimento }}</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <span class="stat-dot dot-concluido"></span>
+          Concluído
+        </div>
+        <div class="stat-bar-container">
+          <div class="stat-bar bar-concluido" [style.width.%]="totalChamados > 0 ? (totalConcluido / totalChamados * 100) : 0"></div>
+        </div>
+        <span class="stat-value">{{ totalConcluido }}</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <span class="stat-dot dot-cancelado"></span>
+          Cancelado
+        </div>
+        <div class="stat-bar-container">
+          <div class="stat-bar bar-cancelado" [style.width.%]="totalChamados > 0 ? (totalCancelado / totalChamados * 100) : 0"></div>
+        </div>
+        <span class="stat-value">{{ totalCancelado }}</span>
+      </div>
+    </div>
+
+    <!-- Resumo por Prioridade -->
+    <div class="resumo-section">
+      <h4 class="section-title">
+        <ion-icon name="flag-outline"></ion-icon>
+        Chamados por Prioridade
+      </h4>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <span class="stat-dot dot-baixa"></span>
+          Baixa
+        </div>
+        <div class="stat-bar-container">
+          <div class="stat-bar bar-baixa" [style.width.%]="totalChamados > 0 ? (totalBaixa / totalChamados * 100) : 0"></div>
+        </div>
+        <span class="stat-value">{{ totalBaixa }}</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <span class="stat-dot dot-media"></span>
+          Média
+        </div>
+        <div class="stat-bar-container">
+          <div class="stat-bar bar-media" [style.width.%]="totalChamados > 0 ? (totalMedia / totalChamados * 100) : 0"></div>
+        </div>
+        <span class="stat-value">{{ totalMedia }}</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <span class="stat-dot dot-alta"></span>
+          Alta
+        </div>
+        <div class="stat-bar-container">
+          <div class="stat-bar bar-alta" [style.width.%]="totalChamados > 0 ? (totalAlta / totalChamados * 100) : 0"></div>
+        </div>
+        <span class="stat-value">{{ totalAlta }}</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-label">
+          <span class="stat-dot dot-urgente"></span>
+          Urgente
+        </div>
+        <div class="stat-bar-container">
+          <div class="stat-bar bar-urgente" [style.width.%]="totalChamados > 0 ? (totalUrgente / totalChamados * 100) : 0"></div>
+        </div>
+        <span class="stat-value">{{ totalUrgente }}</span>
+      </div>
+    </div>
+  </div>
+</ion-content>

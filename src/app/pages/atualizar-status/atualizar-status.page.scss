@@ -1,0 +1,121 @@
+.empty-state {
+  text-align: center;
+  padding: 60px 24px;
+
+  ion-icon {
+    font-size: 72px;
+    color: #cbd5e1;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #475569;
+    margin: 16px 0 20px;
+  }
+}
+
+.update-container {
+  padding: 16px;
+}
+
+.update-header {
+  background: linear-gradient(135deg, #1a56db 0%, #7c3aed 100%);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 30px rgba(26, 86, 219, 0.3);
+
+  .chamado-id {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 8px 0 6px;
+  }
+
+  p {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+  }
+}
+
+.status-atual {
+  background: #f1f5f9;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+  .label {
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 500;
+  }
+
+  .valor {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+}
+
+.form-body {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+.form-input {
+  --background: #ffffff;
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --min-height: 50px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+
+  &:focus-within {
+    border-color: #1a56db;
+  }
+
+  ion-icon {
+    font-size: 20px;
+    margin-right: 8px;
+  }
+}
+
+.textarea-input {
+  --min-height: auto;
+  padding: 8px 0;
+}
+
+.btn-salvar {
+  margin-top: 28px;
+  margin-bottom: 24px;
+  --border-radius: 14px;
+  height: 52px;
+  font-size: 16px;
+  font-weight: 700;
+  --box-shadow: 0 4px 15px rgba(26, 86, 219, 0.3);
+}
